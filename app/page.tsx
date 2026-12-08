@@ -2,14 +2,20 @@
 
 import { useState } from "react";
 
+interface Task {
+  id: number;
+  title: string;
+  isCompleted: boolean;
+}
+
 const TASKS = [
   { id: 1, title: "Task 1", isCompleted: false },
   { id: 2, title: "Task 2", isCompleted: false },
 ];
 
 export default function Home() {
-  const [newTask, setNewTask] = useState("");
-  const [tasks, setTasks] = useState(TASKS);
+  const [newTask, setNewTask] = useState<string>("");
+  const [tasks, setTasks] = useState<Task[]>(TASKS);
 
   const setTaskState = (taskId: number) => {
     setTasks((prev) =>
